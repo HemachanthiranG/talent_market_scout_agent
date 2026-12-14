@@ -11,6 +11,7 @@ docs/DEPLOYMENT_SPIKE.md
 *.pdf
 
 # Python environments and generated files
+.vercel/
 backend/.venv/
 frontend/node_modules/
 frontend/.next/

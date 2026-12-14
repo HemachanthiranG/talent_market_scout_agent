@@ -24,6 +24,15 @@ def test_skill_aliases_count_once_per_posting() -> None:
     assert counts["python"] == 1
 
 
+def test_expanded_skill_aliases_respect_word_boundaries() -> None:
+    skills = analyze_skills([_posting("a", "PowerBI, R, SAS, and digital research")])
+    counts = {skill.name: skill.posting_count for skill in skills}
+    assert counts["power bi"] == 1
+    assert counts["r"] == 1
+    assert counts["sas"] == 1
+    assert "git" not in counts
+
+
 def test_more_than_200_postings_split_and_merge_without_duplicate_ids() -> None:
     postings = [_posting(str(index), "SQL") for index in range(201)]
     batches = split_into_batches(postings)

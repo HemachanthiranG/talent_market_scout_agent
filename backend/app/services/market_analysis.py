@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from collections import Counter
 from datetime import UTC, datetime
 from math import floor
@@ -24,16 +25,62 @@ from app.schemas import (
 SKILL_ALIASES = {
     "postgres": "postgresql",
     "postgresql": "postgresql",
+    "mysql": "mysql",
+    "mongodb": "mongodb",
+    "redis": "redis",
     "python": "python",
     "sql": "sql",
+    "r": "r",
+    "sas": "sas",
     "excel": "excel",
+    "ms excel": "excel",
     "power bi": "power bi",
+    "powerbi": "power bi",
     "tableau": "tableau",
+    "looker": "looker",
+    "snowflake": "snowflake",
+    "databricks": "databricks",
+    "spark": "spark",
+    "pyspark": "spark",
+    "airflow": "airflow",
+    "dbt": "dbt",
+    "etl": "etl",
+    "kafka": "kafka",
+    "pandas": "pandas",
+    "numpy": "numpy",
+    "machine learning": "machine learning",
+    "ml": "machine learning",
+    "data modeling": "data modeling",
+    "data visualization": "data visualization",
+    "business intelligence": "business intelligence",
+    "statistics": "statistics",
     "aws": "aws",
     "azure": "azure",
     "google cloud": "google cloud",
     "gcp": "google cloud",
+    "java": "java",
+    "javascript": "javascript",
+    "js": "javascript",
+    "typescript": "typescript",
+    "ts": "typescript",
+    "react": "react",
+    "reactjs": "react",
+    "node.js": "node.js",
+    "nodejs": "node.js",
+    "fastapi": "fastapi",
+    "django": "django",
+    "docker": "docker",
+    "kubernetes": "kubernetes",
+    "k8s": "kubernetes",
+    "terraform": "terraform",
+    "git": "git",
+    "ci/cd": "ci/cd",
 }
+
+_SKILL_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = tuple(
+    (re.compile(rf"(?<![a-z0-9]){re.escape(alias)}(?![a-z0-9])"), normalized)
+    for alias, normalized in SKILL_ALIASES.items()
+)
 
 
 class BatchJob(BaseModel):
@@ -120,7 +167,7 @@ def analyze_skills(postings: Iterable[JobPostingNormalized]) -> tuple[SkillFindi
     counts: Counter[str] = Counter()
     for posting in posting_list:
         text = f"{posting.title} {posting.description_text or ''}".casefold()
-        found = {normalized for alias, normalized in SKILL_ALIASES.items() if alias in text}
+        found = {normalized for pattern, normalized in _SKILL_PATTERNS if pattern.search(text)}
         counts.update(found)
     denominator = len(posting_list)
     return tuple(
