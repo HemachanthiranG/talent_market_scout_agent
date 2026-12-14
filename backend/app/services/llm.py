@@ -26,7 +26,7 @@ def model_for_task(settings: Settings, task: GeminiTask, *, use_fallback: bool =
         thinking_level, max_output_tokens = settings.gemini_extraction_thinking_level, settings.gemini_extraction_max_output_tokens
     else:
         thinking_level, max_output_tokens = settings.gemini_interpretation_thinking_level, settings.gemini_interpretation_max_output_tokens
-    return ChatGoogleGenerativeAI(model=model, google_api_key=settings.gemini_api_key.get_secret_value(), temperature=0, thinking_level=thinking_level, max_output_tokens=max_output_tokens)
+    return ChatGoogleGenerativeAI(model=model, google_api_key=settings.gemini_api_key.get_secret_value(), temperature=0, thinking_level=thinking_level, max_output_tokens=max_output_tokens, max_retries=1, timeout=15)
 
 
 def invoke_with_metrics(*, model: ChatGoogleGenerativeAI, task: GeminiTask, invoke: Callable[[], Result]) -> Result:
