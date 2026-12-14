@@ -23,6 +23,9 @@ class ResearchRunService:
     def get_run(self, *, user_id: str | None, run_id: str) -> ResearchRun:
         return self.repository.get_owned_run(run_id=run_id, user_id=user_id)
 
+    def list_runs(self, *, user_id: str | None, limit: int = 20) -> list[ResearchRun]:
+        return self.repository.list_runs(user_id=user_id, limit=limit)
+
     def resume_clarification(self, *, user_id: str | None, run_id: str, answers: dict[str, Any]) -> ResearchRun:
         run = self.repository.get_owned_run(run_id=run_id, user_id=user_id)
         if run.status is not RunStatus.CLARIFYING:

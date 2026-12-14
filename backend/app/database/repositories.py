@@ -37,6 +37,7 @@ class ResearchRun:
 
 class RunRepository(Protocol):
     def create_run(self, *, user_id: str | None, original_request: dict[str, Any]) -> ResearchRun: ...
+    def list_runs(self, *, user_id: str | None, limit: int = 20) -> list[ResearchRun]: ...
     def get_owned_run(self, *, run_id: str, user_id: str | None) -> ResearchRun: ...
     def update_execution(self, *, run_id: str, status: RunStatus, pending_interaction: dict[str, Any] | None) -> ResearchRun: ...
     def record_interaction(self, *, run_id: str, interaction_type: str, payload: dict[str, Any], submitted: bool) -> None: ...
@@ -66,6 +67,11 @@ class InMemoryRunRepository:
         run = ResearchRun(run_id, user_id, _thread_id(user_id=user_id, run_id=run_id), RunStatus.DRAFT, original_request, None, now, now)
         self.runs[run_id] = run
         return run
+
+    def list_runs(self, *, user_id: str | None, limit: int = 20) -> list[ResearchRun]:
+        owned = [run for run in self.runs.values() if run.user_id == user_id]
+        owned.sort(key=lambda r: r.updated_at, reverse=True)
+        return owned[:limit]
 
     def get_owned_run(self, *, run_id: str, user_id: str | None) -> ResearchRun:
         run = self.runs.get(run_id)
@@ -117,6 +123,17 @@ class PostgresRunRepository:
             ).fetchone()
         return self._row_to_run(row)
 
+    def list_runs(self, *, user_id: str | None, limit: int = 20) -> list[ResearchRun]:
+        with self._connection() as connection:
+            rows = connection.execute(
+                """SELECT * FROM research_runs
+                   WHERE user_id IS NOT DISTINCT FROM %s
+                   ORDER BY updated_at DESC
+                   LIMIT %s""",
+                (user_id, limit),
+            ).fetchall()
+        return [self._row_to_run(row) for row in rows]
+
     def get_owned_run(self, *, run_id: str, user_id: str | None) -> ResearchRun:
         with self._connection() as connection:
             row = connection.execute("SELECT * FROM research_runs WHERE run_id = %s", (run_id,)).fetchone()
@@ -137,6 +154,17 @@ class PostgresRunRepository:
         if not row:
             raise RunNotFoundError(run_id)
         return self._row_to_run(row)
+
+    def list_runs(self, *, user_id: str | None, limit: int = 20) -> list[ResearchRun]:
+        with self._connection() as connection:
+            rows = connection.execute(
+                """SELECT * FROM research_runs
+                   WHERE user_id IS NOT DISTINCT FROM %s
+                   ORDER BY updated_at DESC
+                   LIMIT %s""",
+                (user_id, limit),
+            ).fetchall()
+        return [self._row_to_run(row) for row in rows]
 
     def record_interaction(self, *, run_id: str, interaction_type: str, payload: dict[str, Any], submitted: bool) -> None:
         with self._connection() as connection:

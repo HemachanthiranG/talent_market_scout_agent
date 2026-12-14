@@ -73,6 +73,12 @@ def test_clear_request_end_to_end_via_api() -> None:
     assert events.status_code == 200
     assert len(events.json()["events"]) >= 2
 
+    listed = client.get("/api/research", headers={"x-user-id": "user-a"})
+    assert listed.status_code == 200
+    assert len(listed.json()["runs"]) == 1
+    assert listed.json()["runs"][0]["run_id"] == run_id
+    assert listed.json()["runs"][0]["original_request"]["role"] == "Data Analyst"
+
 
 def test_ambiguous_request_clarifies_edits_and_completes() -> None:
     calls = 0

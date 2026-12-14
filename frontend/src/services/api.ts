@@ -12,6 +12,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export const api = {
+  listResearch: () => request<{ runs: ResearchRun[] }>("/research"),
   createResearch: (payload: HiringRequest) => request<ResearchRun>("/research", { method: "POST", body: JSON.stringify(payload) }),
   getResearch: (runId: string) => request<ResearchRun>(`/research/${encodeURIComponent(runId)}`),
   submitClarification: (runId: string, answers: Record<string, unknown>) => request<ResearchRun>(`/research/${encodeURIComponent(runId)}/clarify`, { method: "POST", body: JSON.stringify({ answers }) }),

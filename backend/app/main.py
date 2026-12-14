@@ -38,6 +38,7 @@ def _serialize_run(run: ResearchRun) -> dict[str, Any]:
         "run_id": run.run_id,
         "status": run.status.value,
         "current_stage": run.status.value,
+        "original_request": run.original_request,
         "pending_interaction": run.pending_interaction,
         "counts": {},
         "created_at": run.created_at.isoformat(),
@@ -135,6 +136,14 @@ def create_app(service: ResearchRunService | None = None) -> FastAPI:
         """Liveness endpoint; never probes or discloses provider credentials."""
 
         return {"status": "ok", "service": "talent-market-scout-api"}
+
+    @app.get("/api/research", tags=["research"])
+    def list_research(
+        x_user_id: str | None = Header(default=None),
+    ) -> JSONResponse:
+        with _service_ctx() as svc:
+            runs = svc.list_runs(user_id=x_user_id)
+        return JSONResponse(status_code=200, content={"runs": [_serialize_run(run) for run in runs]})
 
     @app.post("/api/research", tags=["research"])
     def create_research(
