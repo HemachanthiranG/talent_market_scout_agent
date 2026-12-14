@@ -1,0 +1,13 @@
+flowchart LR
+  U[User] --> FE[Next.js on Vercel]
+  FE --> API[FastAPI API]
+  API --> G[LangGraph StateGraph]
+  G --> CP[(PostgreSQL Checkpointer)]
+  API --> DB[(Supabase App Data)]
+  G --> LLM[Gemini via LangChain]
+  G --> JOBS[Adzuna @tool]
+  JOBS --> ADZ[Adzuna Jobs API]
+  G --> ANALYSIS[Python Metrics + Batch Analysis]
+  ANALYSIS --> REPORT[Pydantic MarketBrief]
+  REPORT --> DB
+  FE -->|poll status / submit answers| API

@@ -1,0 +1,19 @@
+# Local secrets
+.env
+.env.*
+!.env.example
+
+# Internal prompt/assessment scaffolding
+CODEX_MASTER_SYSTEM_PROMPT.md
+README_FIRST.md
+docs/IMPLEMENTATION_PLAN.md
+docs/DEPLOYMENT_SPIKE.md
+*.pdf
+
+# Python environments and generated files
+backend/.venv/
+frontend/node_modules/
+frontend/.next/
+**/__pycache__/
+**/.pytest_cache/
+*.py[cod]

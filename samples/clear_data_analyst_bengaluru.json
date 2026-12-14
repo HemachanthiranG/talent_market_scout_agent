@@ -1,0 +1,293 @@
+{
+  "schema_version": "1.0",
+  "run_id": "sample-clear-data-analyst-bengaluru",
+  "generated_at": "2026-12-13T17:51:46.024496Z",
+  "role": "Data Analyst",
+  "location": "Bengaluru, India",
+  "summary": [
+    "The selected source returned 20 relevant Data Analyst postings for Bengaluru, India.",
+    "Findings are evidence-backed from retrieved postings and should be interpreted with the stated source and sample limitations."
+  ],
+  "demand": {
+    "total_relevant_postings": 20,
+    "recency_buckets": {
+      "days_0_30": 12,
+      "days_31_60": 2,
+      "days_61_90": 6,
+      "older_than_90": 0,
+      "missing_date": 0
+    },
+    "top_employers": [
+      {
+        "name": "GE Vernova",
+        "posting_count": 2
+      },
+      {
+        "name": "Cisco",
+        "posting_count": 2
+      },
+      {
+        "name": "Rentomojo",
+        "posting_count": 1
+      },
+      {
+        "name": "GreedyGame",
+        "posting_count": 1
+      },
+      {
+        "name": "Smiths Detection",
+        "posting_count": 1
+      },
+      {
+        "name": "Eurofins GSC IT DC",
+        "posting_count": 1
+      },
+      {
+        "name": "India’s first online school",
+        "posting_count": 1
+      },
+      {
+        "name": "ascendion",
+        "posting_count": 1
+      },
+      {
+        "name": "Gururo",
+        "posting_count": 1
+      },
+      {
+        "name": "Joinfleek",
+        "posting_count": 1
+      }
+    ]
+  },
+  "compensation": {
+    "salary_groups": [],
+    "excluded_observations": [
+      "5955041425: predicted salary excluded from employer-disclosed statistics",
+      "5918133861: predicted salary excluded from employer-disclosed statistics",
+      "5983734064: predicted salary excluded from employer-disclosed statistics",
+      "5969568911: predicted salary excluded from employer-disclosed statistics",
+      "5989783492: predicted salary excluded from employer-disclosed statistics",
+      "5987239980: predicted salary excluded from employer-disclosed statistics",
+      "5972370915: predicted salary excluded from employer-disclosed statistics",
+      "5889572874: predicted salary excluded from employer-disclosed statistics",
+      "5935580888: predicted salary excluded from employer-disclosed statistics",
+      "5891404249: predicted salary excluded from employer-disclosed statistics",
+      "5982300432: predicted salary excluded from employer-disclosed statistics",
+      "5964774530: predicted salary excluded from employer-disclosed statistics",
+      "6000805227: predicted salary excluded from employer-disclosed statistics",
+      "6002220974: predicted salary excluded from employer-disclosed statistics",
+      "6001461608: predicted salary excluded from employer-disclosed statistics",
+      "6002218969: predicted salary excluded from employer-disclosed statistics",
+      "5903797679: predicted salary excluded from employer-disclosed statistics",
+      "5925676275: predicted salary excluded from employer-disclosed statistics",
+      "5889532312: predicted salary excluded from employer-disclosed statistics",
+      "5972408749: predicted salary excluded from employer-disclosed statistics"
+    ]
+  },
+  "skills": [
+    {
+      "name": "sql",
+      "posting_count": 4,
+      "denominator": 20,
+      "confidence": "Low"
+    },
+    {
+      "name": "python",
+      "posting_count": 2,
+      "denominator": 20,
+      "confidence": "Low"
+    },
+    {
+      "name": "power bi",
+      "posting_count": 1,
+      "denominator": 20,
+      "confidence": "Low"
+    },
+    {
+      "name": "excel",
+      "posting_count": 1,
+      "denominator": 20,
+      "confidence": "Low"
+    }
+  ],
+  "insights": [
+    {
+      "text": "sql appears in 4 of 20 relevant postings.",
+      "confidence": "Low",
+      "posting_count": 4,
+      "evidence_posting_ids": [
+        "5955041425",
+        "5918133861",
+        "5983734064",
+        "5969568911"
+      ],
+      "caveat": null
+    },
+    {
+      "text": "GE Vernova accounts for 2 retrieved relevant postings.",
+      "confidence": "Low",
+      "posting_count": 2,
+      "evidence_posting_ids": [
+        "5955041425",
+        "5918133861"
+      ],
+      "caveat": "Counts reflect the selected source/API, not all vacancies."
+    }
+  ],
+  "recommendations": {
+    "suggested_title": "Data Analyst",
+    "salary_band": null,
+    "top_skills": [
+      "sql",
+      "python",
+      "power bi",
+      "excel"
+    ]
+  },
+  "hiring_outlook": {
+    "label": "Competitive",
+    "reason": "Directional only: job-posting evidence describes observed demand but does not establish a true talent supply-demand ratio.",
+    "confidence": "Medium"
+  },
+  "run_notes": {
+    "questions_and_answers": [],
+    "postings_retrieved": 20,
+    "postings_unique": 20,
+    "postings_relevant": 20,
+    "postings_analysed": 20,
+    "retries": 0,
+    "assumptions": [],
+    "exclusions": [
+      "5955041425: predicted salary excluded from employer-disclosed statistics",
+      "5918133861: predicted salary excluded from employer-disclosed statistics",
+      "5983734064: predicted salary excluded from employer-disclosed statistics",
+      "5969568911: predicted salary excluded from employer-disclosed statistics",
+      "5989783492: predicted salary excluded from employer-disclosed statistics",
+      "5987239980: predicted salary excluded from employer-disclosed statistics",
+      "5972370915: predicted salary excluded from employer-disclosed statistics",
+      "5889572874: predicted salary excluded from employer-disclosed statistics",
+      "5935580888: predicted salary excluded from employer-disclosed statistics",
+      "5891404249: predicted salary excluded from employer-disclosed statistics",
+      "5982300432: predicted salary excluded from employer-disclosed statistics",
+      "5964774530: predicted salary excluded from employer-disclosed statistics",
+      "6000805227: predicted salary excluded from employer-disclosed statistics",
+      "6002220974: predicted salary excluded from employer-disclosed statistics",
+      "6001461608: predicted salary excluded from employer-disclosed statistics",
+      "6002218969: predicted salary excluded from employer-disclosed statistics",
+      "5903797679: predicted salary excluded from employer-disclosed statistics",
+      "5925676275: predicted salary excluded from employer-disclosed statistics",
+      "5889532312: predicted salary excluded from employer-disclosed statistics",
+      "5972408749: predicted salary excluded from employer-disclosed statistics"
+    ],
+    "limitations": [
+      "Counts describe postings retrieved from the selected source/API, not all labour-market vacancies.",
+      "No defensible employer-disclosed salary group was available."
+    ],
+    "errors": []
+  },
+  "methodology": "Python calculated recency, employer, salary, and skill metrics from stored normalized postings. Salary percentiles use linear interpolation over defensible range midpoints.",
+  "data_source": "Adzuna Jobs API postings retrieved for this run.",
+  "evidence": [
+    {
+      "source_job_id": "5955041425",
+      "canonical_url": "https://www.adzuna.in/details/5955041425?utm_medium=api&utm_source=18aa8c68",
+      "retrieved_at": "2026-12-13T17:51:46.006827Z"
+    },
+    {
+      "source_job_id": "5918133861",
+      "canonical_url": "https://www.adzuna.in/details/5918133861?utm_medium=api&utm_source=18aa8c68",
+      "retrieved_at": "2026-12-13T17:51:46.006827Z"
+    },
+    {
+      "source_job_id": "5983734064",
+      "canonical_url": "https://www.adzuna.in/details/5983734064?utm_medium=api&utm_source=18aa8c68",
+      "retrieved_at": "2026-12-13T17:51:46.006827Z"
+    },
+    {
+      "source_job_id": "5969568911",
+      "canonical_url": "https://www.adzuna.in/details/5969568911?utm_medium=api&utm_source=18aa8c68",
+      "retrieved_at": "2026-12-13T17:51:46.006827Z"
+    },
+    {
+      "source_job_id": "5989783492",
+      "canonical_url": "https://www.adzuna.in/details/5989783492?utm_medium=api&utm_source=18aa8c68",
+      "retrieved_at": "2026-12-13T17:51:46.006827Z"
+    },
+    {
+      "source_job_id": "5987239980",
+      "canonical_url": "https://www.adzuna.in/details/5987239980?utm_medium=api&utm_source=18aa8c68",
+      "retrieved_at": "2026-12-13T17:51:46.006827Z"
+    },
+    {
+      "source_job_id": "5972370915",
+      "canonical_url": "https://www.adzuna.in/details/5972370915?utm_medium=api&utm_source=18aa8c68",
+      "retrieved_at": "2026-12-13T17:51:46.006827Z"
+    },
+    {
+      "source_job_id": "5889572874",
+      "canonical_url": "https://www.adzuna.in/details/5889572874?utm_medium=api&utm_source=18aa8c68",
+      "retrieved_at": "2026-12-13T17:51:46.007828Z"
+    },
+    {
+      "source_job_id": "5935580888",
+      "canonical_url": "https://www.adzuna.in/details/5935580888?utm_medium=api&utm_source=18aa8c68",
+      "retrieved_at": "2026-12-13T17:51:46.007828Z"
+    },
+    {
+      "source_job_id": "5891404249",
+      "canonical_url": "https://www.adzuna.in/details/5891404249?utm_medium=api&utm_source=18aa8c68",
+      "retrieved_at": "2026-12-13T17:51:46.007828Z"
+    },
+    {
+      "source_job_id": "5982300432",
+      "canonical_url": "https://www.adzuna.in/details/5982300432?utm_medium=api&utm_source=18aa8c68",
+      "retrieved_at": "2026-12-13T17:51:46.007828Z"
+    },
+    {
+      "source_job_id": "5964774530",
+      "canonical_url": "https://www.adzuna.in/details/5964774530?utm_medium=api&utm_source=18aa8c68",
+      "retrieved_at": "2026-12-13T17:51:46.007828Z"
+    },
+    {
+      "source_job_id": "6000805227",
+      "canonical_url": "https://www.adzuna.in/details/6000805227?utm_medium=api&utm_source=18aa8c68",
+      "retrieved_at": "2026-12-13T17:51:46.007828Z"
+    },
+    {
+      "source_job_id": "6002220974",
+      "canonical_url": "https://www.adzuna.in/details/6002220974?utm_medium=api&utm_source=18aa8c68",
+      "retrieved_at": "2026-12-13T17:51:46.007828Z"
+    },
+    {
+      "source_job_id": "6001461608",
+      "canonical_url": "https://www.adzuna.in/details/6001461608?utm_medium=api&utm_source=18aa8c68",
+      "retrieved_at": "2026-12-13T17:51:46.007828Z"
+    },
+    {
+      "source_job_id": "6002218969",
+      "canonical_url": "https://www.adzuna.in/details/6002218969?utm_medium=api&utm_source=18aa8c68",
+      "retrieved_at": "2026-12-13T17:51:46.007828Z"
+    },
+    {
+      "source_job_id": "5903797679",
+      "canonical_url": "https://www.adzuna.in/details/5903797679?utm_medium=api&utm_source=18aa8c68",
+      "retrieved_at": "2026-12-13T17:51:46.007828Z"
+    },
+    {
+      "source_job_id": "5925676275",
+      "canonical_url": "https://www.adzuna.in/details/5925676275?utm_medium=api&utm_source=18aa8c68",
+      "retrieved_at": "2026-12-13T17:51:46.007828Z"
+    },
+    {
+      "source_job_id": "5889532312",
+      "canonical_url": "https://www.adzuna.in/details/5889532312?utm_medium=api&utm_source=18aa8c68",
+      "retrieved_at": "2026-12-13T17:51:46.007828Z"
+    },
+    {
+      "source_job_id": "5972408749",
+      "canonical_url": "https://www.adzuna.in/details/5972408749?utm_medium=api&utm_source=18aa8c68",
+      "retrieved_at": "2026-12-13T17:51:46.007828Z"
+    }
+  ]
+}

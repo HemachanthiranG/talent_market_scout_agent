@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function DashboardPage() { return <section><p className="eyebrow">DASHBOARD</p><h1>Research workspace</h1><div className="card"><h2>Start a market brief</h2><p>Enter a role and location. The agent will show any needed clarification or plan approval before retrieval.</p><Link className="button-link" href="/new-scout">New research</Link></div><div className="card"><h2>Recent runs</h2><p>Run history will be populated by the persisted research API in the next backend integration step.</p></div></section>; }

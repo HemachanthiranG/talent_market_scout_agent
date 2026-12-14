@@ -1,0 +1,10 @@
+"use client";
+import { FormEvent, useState } from "react";
+import type { ClarificationQuestion } from "@/types/api";
+
+export function ClarificationForm({ questions, onSubmit, submitting }: { questions: ClarificationQuestion[]; onSubmit: (answers: Record<string, unknown>) => Promise<void>; submitting: boolean }) {
+  const [answers, setAnswers] = useState<Record<string, unknown>>({});
+  const set = (id: string, value: unknown) => setAnswers((previous) => ({ ...previous, [id]: value }));
+  const submit = async (event: FormEvent) => { event.preventDefault(); await onSubmit(answers); };
+  return <form className="card" onSubmit={submit}><h2>Clarify the request</h2><p>These answers shape relevance; no search continues until they are resolved.</p>{questions.map((question) => <fieldset key={question.id}><legend>{question.question}{question.required ? " *" : ""}</legend><small>{question.reason}</small>{question.answer_type === "single_choice" && question.options.map((option) => <label className="choice" key={option.value}><input required={question.required} type="radio" name={question.id} value={option.value} onChange={() => set(question.id, option.value)} />{option.label}</label>)}{question.answer_type === "boolean" && <select required={question.required} onChange={(e) => set(question.id, e.target.value === "true")}><option value="">Choose one</option><option value="true">Yes</option><option value="false">No</option></select>}{question.answer_type === "number" && <input required={question.required} type="number" onChange={(e) => set(question.id, Number(e.target.value))} />}{["text", "multi_choice"].includes(question.answer_type) && <input required={question.required} onChange={(e) => set(question.id, question.answer_type === "multi_choice" ? e.target.value.split(",").map((item) => item.trim()).filter(Boolean) : e.target.value)} placeholder={question.answer_type === "multi_choice" ? "Separate choices with commas" : "Your answer"} />}</fieldset>)}<button disabled={submitting}>{submitting ? "Submitting…" : "Submit answers"}</button></form>;
+}

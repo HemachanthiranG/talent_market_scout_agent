@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function HomePage() { return <section className="hero"><p className="eyebrow">TALENT MARKET SCOUT · HUMAN-IN-THE-LOOP RESEARCH</p><h1>Turn a hiring request into an evidence-backed talent market brief.</h1><p>Review clarification questions and search plans before the agent retrieves and analyses postings.</p><Link className="button-link" href="/new-scout">Start new research</Link></section>; }

@@ -1,0 +1,117 @@
+{
+  "schema_version": "1.0",
+  "run_id": "sample-ambiguous-engineer-texas",
+  "generated_at": "2026-12-13T17:57:58.181684Z",
+  "role": "Software Engineer",
+  "location": "Austin, Texas",
+  "summary": [
+    "The selected source returned 4 relevant Software Engineer postings for Austin, Texas.",
+    "Findings are evidence-backed from retrieved postings and should be interpreted with the stated source and sample limitations."
+  ],
+  "demand": {
+    "total_relevant_postings": 4,
+    "recency_buckets": {
+      "days_0_30": 4,
+      "days_31_60": 0,
+      "days_61_90": 0,
+      "older_than_90": 0,
+      "missing_date": 0
+    },
+    "top_employers": [
+      {
+        "name": "IBM",
+        "posting_count": 2
+      },
+      {
+        "name": "Jobot",
+        "posting_count": 2
+      }
+    ]
+  },
+  "compensation": {
+    "salary_groups": [],
+    "excluded_observations": [
+      "5996272974: predicted salary excluded from employer-disclosed statistics",
+      "5996272946: predicted salary excluded from employer-disclosed statistics",
+      "5975947797: predicted salary excluded from employer-disclosed statistics",
+      "5994422570: predicted salary excluded from employer-disclosed statistics"
+    ]
+  },
+  "skills": [],
+  "insights": [
+    {
+      "text": "IBM accounts for 2 retrieved relevant postings.",
+      "confidence": "Low",
+      "posting_count": 2,
+      "evidence_posting_ids": [
+        "5996272974",
+        "5996272946"
+      ],
+      "caveat": "Counts reflect the selected source/API, not all vacancies."
+    }
+  ],
+  "recommendations": {
+    "suggested_title": "Software Engineer",
+    "salary_band": null,
+    "top_skills": []
+  },
+  "hiring_outlook": {
+    "label": "Competitive",
+    "reason": "Directional only: job-posting evidence describes observed demand but does not establish a true talent supply-demand ratio.",
+    "confidence": "Low"
+  },
+  "run_notes": {
+    "questions_and_answers": [
+      {
+        "round": 1,
+        "answers": {
+          "role_specialization": "Software Engineer",
+          "location_scope": "Austin, Texas"
+        },
+        "valid": true
+      }
+    ],
+    "postings_retrieved": 60,
+    "postings_unique": 20,
+    "postings_relevant": 4,
+    "postings_analysed": 4,
+    "retries": 2,
+    "assumptions": [],
+    "exclusions": [
+      "5996272974: predicted salary excluded from employer-disclosed statistics",
+      "5996272946: predicted salary excluded from employer-disclosed statistics",
+      "5975947797: predicted salary excluded from employer-disclosed statistics",
+      "5994422570: predicted salary excluded from employer-disclosed statistics"
+    ],
+    "limitations": [
+      "Counts describe postings retrieved from the selected source/API, not all labour-market vacancies.",
+      "Sample size is below the requested target; affected insights are directional.",
+      "No defensible employer-disclosed salary group was available."
+    ],
+    "errors": []
+  },
+  "methodology": "Python calculated recency, employer, salary, and skill metrics from stored normalized postings. Salary percentiles use linear interpolation over defensible range midpoints.",
+  "data_source": "Adzuna Jobs API postings retrieved for this run.",
+  "evidence": [
+    {
+      "source_job_id": "5996272974",
+      "canonical_url": "https://www.adzuna.com/land/ad/5996272974?se=tlJ8bB738RGuN8JhOJDfow&utm_medium=api&utm_source=18aa8c68&v=96E9191A544DCEB7979027C4FDFF5A0AE27FFAC3",
+      "retrieved_at": "2026-12-13T17:55:48.297177Z"
+    },
+    {
+      "source_job_id": "5996272946",
+      "canonical_url": "https://www.adzuna.com/land/ad/5996272946?se=tlJ8bB738RGuN8JhOJDfow&utm_medium=api&utm_source=18aa8c68&v=94B383DE8325A9C39CCF333A8B7EE119C0489865",
+      "retrieved_at": "2026-12-13T17:55:48.297177Z"
+    },
+    {
+      "source_job_id": "5975947797",
+      "canonical_url": "https://www.adzuna.com/land/ad/5975947797?se=tlJ8bB738RGuN8JhOJDfow&utm_medium=api&utm_source=18aa8c68&v=552896D87FD9D60CFF2150A35E2C623E5F495EBB",
+      "retrieved_at": "2026-12-13T17:55:48.297177Z"
+    },
+    {
+      "source_job_id": "5994422570",
+      "canonical_url": "https://www.adzuna.com/land/ad/5994422570?se=tlJ8bB738RGuN8JhOJDfow&utm_medium=api&utm_source=18aa8c68&v=63B44792F286656440A774E891C2791392ECF23C",
+      "retrieved_at": "2026-12-13T17:55:48.297177Z"
+    }
+  ]
+}
