@@ -31,7 +31,7 @@ class ToolCallingError(RuntimeError):
 def build_gemini_model(*, model: str, api_key: SecretStr, thinking_level: str = "low", max_output_tokens: int = 1024) -> ChatGoogleGenerativeAI:
     """Create a server-side Gemini chat model; the key is never sent to browser code."""
 
-    return ChatGoogleGenerativeAI(model=model, google_api_key=api_key.get_secret_value(), temperature=0, thinking_level=thinking_level, max_output_tokens=max_output_tokens, max_retries=1, timeout=15)
+    return ChatGoogleGenerativeAI(model=model, google_api_key=api_key.get_secret_value(), temperature=0, thinking_level=thinking_level, max_output_tokens=max_output_tokens, max_retries=0, timeout=45)
 
 
 def make_job_search_tool(client: AdzunaClient) -> BaseTool:
